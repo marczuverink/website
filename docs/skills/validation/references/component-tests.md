@@ -59,6 +59,11 @@ post-mount switch; components calling `t()` in `<script setup>` to build plain
 arrays (e.g. `TopNavbar`'s link lists) capture the locale at mount, so call
 `setLocale()` **before** `mount()`.
 
+Checking `.text()` alone misses an `aria-label` that overrides visible text
+with a raw translation key (such as `Section Navbar.ForYou`). Assert on both
+the visible label and `attributes('aria-label')` (or the resolved accessible
+name) when testing localized controls.
+
 ### Scroll geometry in happy-dom
 
 Scroll handlers read `window.scrollY`, `window.innerHeight`, and

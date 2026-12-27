@@ -158,4 +158,39 @@ describe('navigation.vue', () => {
     expect(wrapper.find('a.active').exists()).toBe(false)
     wrapper.unmount()
   })
+
+  it('uses translated link text as the accessible name instead of translation keys', async () => {
+    const wrapper = mountNavigation()
+
+    const assertAccessibleNames = (expectedLabels: string[]) => {
+      const links = wrapper.findAll('nav ul li a')
+      expect(links).toHaveLength(expectedLabels.length)
+      for (const [index, link] of links.entries()) {
+        expect(link.attributes('aria-label')).toBeUndefined()
+        const accessibleName = link.attributes('aria-label') ?? link.text()
+        expect(accessibleName).not.toContain('Navbar.')
+        expect(accessibleName).toBe(expectedLabels[index])
+      }
+    }
+
+    assertAccessibleNames([
+      'For You',
+      'For Devs',
+      'Our Mission',
+      'Try Out',
+      'Community',
+    ])
+
+    setLocale('de-DE')
+    await nextTick()
+
+    assertAccessibleNames([
+      'Für Dich',
+      'Für Entwickler',
+      'Unsere Mission',
+      'Ausprobieren',
+      'Community',
+    ])
+    wrapper.unmount()
+  })
 })

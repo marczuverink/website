@@ -73,6 +73,12 @@ before judging the wordmark's color or spacing. The server's light/dark SVGs
 are copied unchanged from `projectbluefin/artwork`; their pinned source and
 license are recorded in `public/licenses/ublue-family-artwork-NOTICE.txt`.
 
+For navigation and action links, let visible translated text supply the
+accessible name instead of overriding it with `aria-label` (especially raw i18n
+keys such as `Navbar.ForYou`), and keep a real `href` with `@click.prevent` on
+every `<a>` control so keyboard users can reach it with Tab and activate it
+with Enter.
+
 For desktop-only decorative labels adjacent to the fixed media widget, position
 them relative to the widget and hide them at the desktop breakpoint. Measure
 both label bounds and the widget before approving the layout.
